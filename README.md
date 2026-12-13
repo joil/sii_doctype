@@ -18,8 +18,9 @@ Al instalar (y en cada `bench migrate`) la app:
 
 1. Crea o actualiza **SII Document Type** (13 tipos) y **SII Reference Type** (801-815, HES, SET y los DTE como referencia).
 2. Agrega la sección **SII Chile** (tipo, folio y tabla de referencias) en Sales Invoice, Purchase Invoice, Delivery Note y Purchase Receipt.
-3. Migra etiquetas antiguas del `Select` (`Factura Afecta` → `33`, etc.).
-4. Copia `bill_no` custom de Sales Invoice a `sii_folio` y elimina ese campo custom.
+3. Agrega el campo **Giro** (`custom_giro`, Data) en Company, Supplier y Customer.
+4. Migra etiquetas antiguas del `Select` (`Factura Afecta` → `33`, etc.).
+5. Copia `bill_no` custom de Sales Invoice a `sii_folio` y elimina ese campo custom.
 
 Para desinstalar:
 
@@ -42,6 +43,8 @@ En Factura de Venta, Factura de Compra, Nota de Entrega y Recibo de Compra apare
 | Referencias SII | Tabla `TpoDocRef` / `FolioRef` / `FchRef` / `CodRef` (801, 802, 803, otro DTE, etc.). |
 
 Al elegir una nota de crédito o débito, el formulario marca automáticamente *Is Return* o *Is Debit Note* si el DocType lo permite.
+
+En **Compañía**, **Proveedor** y **Cliente** aparece **Giro** (`custom_giro`) junto al RUT / Tax ID. Es un dato libre (actividad económica).
 
 ## Catálogo DTE
 

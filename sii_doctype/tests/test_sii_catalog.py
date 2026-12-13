@@ -37,6 +37,13 @@ class TestSIICatalog(IntegrationTestCase):
 			self.assertEqual(doc.allow_delivery_note, row["allow_delivery_note"])
 			self.assertEqual(doc.allow_purchase_receipt, row["allow_purchase_receipt"])
 
+	def test_giro_field_on_company_supplier_and_customer(self):
+		for doctype in ("Company", "Supplier", "Customer"):
+			field = frappe.get_meta(doctype).get_field("custom_giro")
+			self.assertIsNotNone(field, f"falta custom_giro en {doctype}")
+			self.assertEqual(field.fieldtype, "Data")
+			self.assertEqual(field.label, "Giro")
+
 	def test_custom_fields_are_links(self):
 		for doctype in ("Sales Invoice", "Purchase Invoice", "Delivery Note", "Purchase Receipt"):
 			field = frappe.get_meta(doctype).get_field("sii_doctype")

@@ -66,13 +66,30 @@ def _transaction_fields(insert_after: str) -> list[dict]:
 	]
 
 
-def get_custom_fields() -> dict[str, list[dict]]:
+PARTY_DOCTYPES = ("Company", "Supplier", "Customer")
+
+
+def _giro_field() -> dict:
 	return {
+		**COMMON_FIELD_FLAGS,
+		"fieldname": "custom_giro",
+		"label": "Giro",
+		"fieldtype": "Data",
+		"insert_after": "tax_id",
+		"translatable": 0,
+	}
+
+
+def get_custom_fields() -> dict[str, list[dict]]:
+	fields = {
 		"Sales Invoice": _transaction_fields("due_date"),
 		"Purchase Invoice": _transaction_fields("bill_no"),
 		"Delivery Note": _transaction_fields("posting_date"),
 		"Purchase Receipt": _transaction_fields("supplier_delivery_note"),
 	}
+	for doctype in PARTY_DOCTYPES:
+		fields[doctype] = [_giro_field()]
+	return fields
 
 
 def setup_custom_fields():
@@ -86,4 +103,5 @@ def remove_legacy_sales_invoice_bill_no():
 def remove_custom_fields():
 	fields = ["sii_section", "sii_doctype", "sii_column_break", "sii_folio", "sii_references"]
 	delete_custom_fields({doctype: fields for doctype in TRANSACTION_DOCTYPES})
+	delete_custom_fields({doctype: ["custom_giro"] for doctype in PARTY_DOCTYPES})
 	remove_legacy_sales_invoice_bill_no()
